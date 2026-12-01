@@ -1,0 +1,9 @@
+/* Text "Top" button on the home page, instead of the theme's arrow. */
+.top-link.top-link-text {
+    bottom: 1.5rem;
+    width: auto;
+    height: auto;
+    padding: 6px 14px;
+    font-size: 14px;
+    line-height: 20px;
+}
