@@ -1,12 +1,10 @@
 +++
-title = 'SmallSoftwareFactory: An Unsupervised Software Factory Run by AI Agents'
-shortTitle = 'SoftwareFactory'
+title = 'Local Agent Deployment for the Factory Itself and the Software It Develops'
 date = 2026-11-28T00:00:00+09:00
 draft = false
 type = 'posts'
 tags = ['AI Agents', 'Claude Code', 'DevOps', 'Bash', 'Git', 'Docker', 'Personal Project']
 summary = "An unsupervised software factory where Claude Code agents turn a list of requirements into tested, merged code, designed to avoid AI slop."
-status = 'Active'
 
 [cover]
   image = "factory-overview.png"

@@ -1,12 +1,10 @@
 +++
 title = 'Patent Fetcher and local LLM to question them'
-shortTitle = 'PatentFetcher'
 date = 2026-12-01T00:00:00+09:00
 draft = false
 type = 'posts'
 tags = ['Python', 'LLM', 'RAG', 'PostgreSQL', 'Ollama', 'MCP', 'Docker', 'Personal Project']
 summary = "Download specific CPC codes from Google Patents, fill a database, create a PostgreSQL RAG from them, and use a Qwen LLM to question these patents locally."
-status = 'Finished'
 +++
 
 Reading patents is slow: a few hundred new publications per month in a single CPC code, each with pages of claims. I wanted to keep up with a field without reading everything, and ask questions to the patents instead.
