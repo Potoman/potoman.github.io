@@ -1,0 +1,23 @@
+{{- /*
+  Side links, each one jumping to a page of the list, on whichever pager page holds it.
+  byTitle: one link per page, labelled with its short title.
+  Otherwise: one link per month, to the earliest page of that month.
+*/}}
+{{- $keys := slice }}
+{{- $targets := dict }}
+{{- range $i, $p := .pages }}
+{{- $key := cond $.byTitle (printf "%03d" $i) ($p.Date.Format "2006-01") }}
+{{- $label := cond $.byTitle ($p.Params.shortTitle | default $p.Title) ($p.Date.Format "2006 January") }}
+{{- if not (index $targets $key) }}{{ $keys = $keys | append $key }}{{ end }}
+{{- $pageNumber := add (div $i $.paginator.PagerSize) 1 }}
+{{- $pagerURL := cond (eq $pageNumber 1) $.base (printf "%spage/%d/" $.base $pageNumber) }}
+{{- $targets = merge $targets (dict $key (dict "url" $pagerURL "anchor" (printf "post-%s" ($p.RelPermalink | anchorize)) "label" $label)) }}
+{{- end }}
+<aside class="posts-archive" aria-label="{{ .label }}">
+  <ul>
+    {{- range $keys }}
+    {{- $target := index $targets . }}
+    <li><a href="{{ $target.url }}#{{ $target.anchor }}">{{ $target.label }}</a></li>
+    {{- end }}
+  </ul>
+</aside>

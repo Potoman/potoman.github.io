@@ -49,25 +49,8 @@
 
 {{- $paginator := .Paginate $pages }}
 
-{{- /* Month links: each one jumps to the earliest post of that month, on whichever pager page holds it. */}}
-{{- $months := slice }}
-{{- $targets := dict }}
-{{- range $i, $p := $pages }}
-{{- $key := $p.Date.Format "2006-01" }}
-{{- if not (index $targets $key) }}{{ $months = $months | append $key }}{{ end }}
-{{- $pageNumber := add (div $i $paginator.PagerSize) 1 }}
-{{- $pagerURL := cond (eq $pageNumber 1) $.RelPermalink (printf "%spage/%d/" $.RelPermalink $pageNumber) }}
-{{- $targets = merge $targets (dict $key (dict "url" $pagerURL "anchor" (printf "post-%s" ($p.RelPermalink | anchorize)) "date" $p.Date)) }}
-{{- end }}
 <div class="posts-with-archive">
-<aside class="posts-archive" aria-label="Posts by month">
-  <ul>
-    {{- range $months }}
-    {{- $target := index $targets . }}
-    <li><a href="{{ $target.url }}#{{ $target.anchor }}">{{ $target.date.Format "2006 January" }}</a></li>
-    {{- end }}
-  </ul>
-</aside>
+{{- partial "side-links.html" (dict "pages" $pages "paginator" $paginator "base" .RelPermalink "label" "Posts by month") }}
 
 {{- $term := .Data.Term }}
 {{- range $index, $page := $paginator.Pages }}
