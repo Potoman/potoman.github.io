@@ -49,6 +49,26 @@
 
 {{- $paginator := .Paginate $pages }}
 
+{{- /* Month links: each one jumps to the earliest post of that month, on whichever pager page holds it. */}}
+{{- $months := slice }}
+{{- $targets := dict }}
+{{- range $i, $p := $pages }}
+{{- $key := $p.Date.Format "2006-01" }}
+{{- if not (index $targets $key) }}{{ $months = $months | append $key }}{{ end }}
+{{- $pageNumber := add (div $i $paginator.PagerSize) 1 }}
+{{- $pagerURL := cond (eq $pageNumber 1) $.RelPermalink (printf "%spage/%d/" $.RelPermalink $pageNumber) }}
+{{- $targets = merge $targets (dict $key (dict "url" $pagerURL "anchor" (printf "post-%s" ($p.RelPermalink | anchorize)) "date" $p.Date)) }}
+{{- end }}
+<div class="posts-with-archive">
+<aside class="posts-archive" aria-label="Posts by month">
+  <ul>
+    {{- range $months }}
+    {{- $target := index $targets . }}
+    <li><a href="{{ $target.url }}#{{ $target.anchor }}">{{ $target.date.Format "2006 January" }}</a></li>
+    {{- end }}
+  </ul>
+</aside>
+
 {{- $term := .Data.Term }}
 {{- range $index, $page := $paginator.Pages }}
 
@@ -57,7 +77,7 @@
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
-<article class="{{ $class }}">
+<article class="{{ $class }}" id="post-{{ .RelPermalink | anchorize }}">
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
   <header class="entry-header">
@@ -91,6 +111,7 @@
   <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
 </article>
 {{- end }}
+</div>
 
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">

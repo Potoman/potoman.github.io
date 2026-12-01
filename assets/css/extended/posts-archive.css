@@ -1,0 +1,66 @@
+/* Month links on the Posts page: a column left of the posts on wide screens, a row above them otherwise. */
+.posts-archive ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: var(--gap);
+    font-size: 14px;
+}
+
+.posts-archive a {
+    color: var(--secondary);
+}
+
+.posts-archive a:hover {
+    color: var(--primary);
+}
+
+.post-entry[id] {
+    scroll-margin-top: var(--gap);
+}
+
+@media (min-width: 1200px) {
+    .posts-with-archive {
+        position: relative;
+    }
+
+    .posts-archive {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: calc(100% + var(--gap));
+        width: 160px;
+    }
+
+    .posts-archive ul {
+        position: sticky;
+        top: var(--gap);
+        flex-direction: column;
+        min-height: 50vh;
+        gap: 0;
+        margin-bottom: 0;
+    }
+
+    .posts-archive li {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .posts-archive li:not(:last-child) {
+        flex: 1;
+    }
+
+    .posts-archive li:not(:last-child)::after {
+        content: "";
+        flex: 1;
+        min-height: 16px;
+        margin: 6px 0 6px 12px;
+        border-left: 1px solid var(--secondary);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.posts-archive) {
+        scroll-behavior: smooth;
+    }
+}
