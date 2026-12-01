@@ -5,7 +5,7 @@ date = 2026-12-01T00:00:00+09:00
 draft = false
 tags = ['Python', 'LLM', 'RAG', 'PostgreSQL', 'Ollama', 'MCP', 'Docker', 'Personal Project']
 summary = "An agent that automatically fetches patents by CPC code, stores them in a database, builds a RAG from them and questions them with a local LLM such as Qwen, all packaged as a skill."
-status = 'Finished'
+status = 'Active'
 +++
 
 The goal of this project is to build an agent that automatically fetches patents by CPC code, stores them in a database, builds a RAG from them, and uses a local LLM such as Qwen to question them. The whole pipeline is then packaged as a skill, so it can be reused from an AI assistant.
