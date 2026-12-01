@@ -53,7 +53,7 @@ Below is a selection of personal and open-source projects I've built along the w
 [menu]
   [[menu.main]]
     identifier = 'projects'
-    name = 'Portfolio'
+    name = 'Projects'
     url = '/projects/'
     weight = 10
   [[menu.main]]
