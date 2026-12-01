@@ -1,5 +1,6 @@
 +++
 title = 'Patent Fetcher and local LLM to question them'
+shortTitle = 'PatentFetcher'
 date = 2026-12-01T00:00:00+09:00
 draft = false
 type = 'posts'

@@ -1,5 +1,6 @@
 +++
 title = 'Magic: The Gathering Card & Deck-Building Website'
+shortTitle = 'MTG Website'
 date = 2006-06-01T00:00:00+09:00
 draft = false
 tags = ['Web', 'Personal Project']

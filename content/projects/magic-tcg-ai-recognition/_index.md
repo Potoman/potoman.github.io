@@ -1,5 +1,6 @@
 +++
 title = 'Magic: The Gathering Search Engine by AI Recognition'
+shortTitle = 'MTG Card Detector'
 date = 2026-11-22T00:00:00+09:00
 draft = false
 tags = ['Machine Learning', 'Computer Vision', 'Personal Project']

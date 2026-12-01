@@ -1,5 +1,6 @@
 +++
 title = 'Bicycle Tachometer'
+shortTitle = 'Bicycle Tachometer'
 date = 2004-06-01T00:00:00+09:00
 draft = false
 tags = ['Electronics', 'Personal Project']

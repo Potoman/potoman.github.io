@@ -1,5 +1,6 @@
 +++
 title = 'Android App for ENSEA Engineering School'
+shortTitle = 'ENSEA App'
 date = 2013-06-01T00:00:00+09:00
 draft = false
 tags = ['Android', 'Java', 'Personal Project']

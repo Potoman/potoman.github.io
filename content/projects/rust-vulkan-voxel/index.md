@@ -1,5 +1,6 @@
 +++
 title = '3D Engine Based on Voxelization'
+shortTitle = 'Voxel Engine'
 date = 2025-01-10T00:00:00+09:00
 draft = false
 tags = ['Rust', 'Vulkan', 'Graphics', 'Shader', 'Personal Project']

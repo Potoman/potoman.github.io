@@ -61,8 +61,13 @@
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
   <header class="entry-header">
+    {{- $project := . }}
+    {{- if ne .Parent.RelPermalink "/projects/" }}{{ $project = .Parent }}{{ end }}
     <h2 class="entry-hint-parent">
-      {{- .Title }}
+      <span class="entry-title-line">
+        <span class="entry-project">{{ $project.Params.shortTitle | default $project.Title }}</span>
+        {{- .Title -}}
+      </span>
       {{- if .Draft }}
       <span class="entry-hint" title="Draft">
         <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
