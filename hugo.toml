@@ -25,7 +25,6 @@ theme = 'PaperMod'
   mainSections = ['projects']
 
   [params.homeInfoParams]
-    Title = "Hi, I'm Maxime 👋"
     Content = """
 Senior Embedded Software Engineer with 14+ years designing safety-critical embedded systems across aerospace, defense, medical and industrial sectors.
 I'm an expert in **Embedded Systems, Hypervisors and RTOS**, working mainly in C/C++, Rust and embedded Linux — from bootloaders and hardware partitioning up to the tooling that makes a team ship faster.
