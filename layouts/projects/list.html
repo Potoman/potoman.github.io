@@ -49,6 +49,8 @@
 {{- $paginator := .Paginate $pages }}
 
 {{- $term := .Data.Term }}
+<div class="posts-with-archive">
+{{- partial "side-links.html" (dict "pages" $pages "paginator" $paginator "base" .RelPermalink "label" "Projects" "byTitle" true) }}
 {{- range $index, $page := $paginator.Pages }}
 
 {{- $class := "post-entry" }}
@@ -56,7 +58,7 @@
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
-<article class="{{ $class }}">
+<article class="{{ $class }}" id="post-{{ .RelPermalink | anchorize }}">
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
   <header class="entry-header">
@@ -97,6 +99,7 @@
   <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
 </article>
 {{- end }}
+</div>
 
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">
